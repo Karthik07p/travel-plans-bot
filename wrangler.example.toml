@@ -1,0 +1,23 @@
+name = "travel-plans"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# 09:30 IST Mon to Fri (= 04:00 UTC). Cloudflare counts Sunday as 1, so use day names, not numbers.
+[triggers]
+crons = ["0 4 * * MON-FRI"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "travel-plans"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[vars]
+CHANNEL_ID = "REPLACE_WITH_SLACK_CHANNEL_ID"
+# The people who travel. slack = member id, email = Google Calendar invite address.
+TRAVELLERS = '[{"name":"Jordan","slack":"UREPLACE1","email":"jordan@example.com","home":"Bengaluru"}]'
+DASHBOARD_URL = "https://travel-plans.your-account.workers.dev/"
+
+# Secrets (set with `npx wrangler secret put NAME`, never commit):
+#   SLACK_BOT_TOKEN, SLACK_SIGNING_SECRET,
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, GCAL_ID,
+#   DASHBOARD_PASSWORD

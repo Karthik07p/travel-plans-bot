@@ -1,0 +1,43 @@
+# Paste into https://api.slack.com/apps > Create New App > From a manifest.
+# Replace WORKER_URL with the deployed Worker URL (e.g. https://travel-plans.<account>.workers.dev).
+display_information:
+  name: Travel Plans
+  description: Log on-site client meetings and plan who travels to them.
+features:
+  bot_user:
+    display_name: Travel Plans
+    always_online: true
+  slash_commands:
+    - command: /visit
+      url: https://travel-plans.your-account.workers.dev/slack/commands
+      description: Log an on-site meeting, or /visit pin to post the button
+      usage_hint: pin (optional)
+      should_escape: false
+    - command: /trip
+      url: https://travel-plans.your-account.workers.dev/slack/commands
+      description: Announce a trip so BDEs can book meetings into it
+      should_escape: false
+  shortcuts:
+    - name: Log on-site meeting
+      type: global
+      callback_id: log_visit
+      description: Open the on-site meeting form
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - commands
+      - im:write
+      - users:read
+      - channels:history
+      - groups:history
+      - channels:read
+      - groups:read
+      - pins:write
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://travel-plans.your-account.workers.dev/slack/interactions
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local testing (wrangler dev). DRY_RUN=1 logs Slack/Google calls instead of sending them.
+DRY_RUN=1
+SLACK_SIGNING_SECRET=local-test-secret
+SLACK_BOT_TOKEN=xoxb-not-used-in-dry-run
+DASHBOARD_PASSWORD=local-pass
+GCAL_ID=dry-calendar
+CHANNEL_ID=CTEST0001
+TRAVELLERS=[{"name":"Jordan","slack":"UJORDAN","email":"jordan@example.com","home":"Bengaluru"},{"name":"Riley","slack":"URILEY","email":"riley@example.com","home":"Bengaluru"},{"name":"Morgan","slack":"UMORGAN","email":"morgan@example.com","home":"Hyderabad"},{"name":"Casey","slack":"UCASEY","email":"casey@example.com","home":"Mumbai"}]
+DASHBOARD_URL=http://127.0.0.1:8787/
